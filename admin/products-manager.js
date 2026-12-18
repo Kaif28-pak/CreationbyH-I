@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         console.warn(e);
                     } finally {
                         uploadImageBtn.disabled = false;
-                        uploadImageBtn.textContent = '📸 Upload Product Photo';
+                        uploadImageBtn.textContent = '📸 Upload Image';
                     }
 
                     prodImage.value = finalUrl;
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         console.warn(e);
                     } finally {
                         uploadVideoBtn.disabled = false;
-                        uploadVideoBtn.textContent = '🎥 Upload Instagram Reel Video';
+                        uploadVideoBtn.textContent = '🎬 Upload Reel';
                     }
 
                     prodVideo.value = finalUrl;

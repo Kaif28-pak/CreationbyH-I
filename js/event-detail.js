@@ -250,7 +250,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                         ${mediaItems.map((item, index) => {
                             const isVideo = item.media_type === 'video';
                             const fileUrl = normalizeMediaUrl(item.file_url);
-                            const poster = normalizeMediaUrl(item.thumbnail_url) || (isVideo ? '' : fileUrl) || '/assets/images/creations-by-handi-luxury-gifting-event-banner.jpg';
+                            const autoVideoPoster = (isVideo && fileUrl.includes('res.cloudinary.com'))
+                                ? fileUrl.replace(/\.(mp4|mov|webm|mkv)(\?.*)?$/i, '.jpg')
+                                : '';
+                            const poster = normalizeMediaUrl(item.thumbnail_url) || autoVideoPoster || (isVideo ? '' : fileUrl) || '/assets/images/creations-by-handi-luxury-gifting-event-banner.jpg';
                             const waItemLink = createWaLink(name, item.title);
 
                             return `

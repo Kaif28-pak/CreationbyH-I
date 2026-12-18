@@ -154,16 +154,21 @@ async function sync() {
         const fbItems = (byEvent[slug] || []).filter(p => p.active !== false);
         fbItems.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
 
-        const media = fbItems.map(item => ({
-            id: item.id,
-            title: item.title || '',
-            description: item.description || item.shortDescription || '',
-            media_type: item.video ? 'video' : 'photo',
-            file_url: item.video || item.image || '',
-            thumbnail_url: item.image || '',
-            order: Number(item.order) || 1,
-            is_active: true
-        }));
+        const media = fbItems.map(item => {
+            const autoPoster = (item.video && typeof item.video === 'string' && item.video.includes('res.cloudinary.com'))
+                ? item.video.replace(/\.(mp4|mov|webm|mkv)(\?.*)?$/i, '.jpg')
+                : '';
+            return {
+                id: item.id,
+                title: item.title || '',
+                description: item.description || item.shortDescription || '',
+                media_type: item.video ? 'video' : 'photo',
+                file_url: item.video || item.image || '',
+                thumbnail_url: item.image || autoPoster,
+                order: Number(item.order) || 1,
+                is_active: true
+            };
+        });
 
         const firstImgItem = media.find(m => m.thumbnail_url) || media.find(m => m.media_type === 'photo' && m.file_url);
         const firstVidItem = media.find(m => m.media_type === 'video' && m.file_url);

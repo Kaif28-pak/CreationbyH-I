@@ -91,6 +91,23 @@ window.CreationsFirebase = {
         return null;
     },
 
+    // Shared mapper for Firestore event media (auto-derives Cloudinary poster for video-only items)
+    _mapEventMedia(id, data) {
+        const videoPoster = (data.video && typeof data.video === 'string' && data.video.includes('res.cloudinary.com'))
+            ? data.video.replace(/\.(mp4|mov|webm|mkv)(\?.*)?$/i, '.jpg')
+            : '';
+        return {
+            id,
+            title: data.title || '',
+            description: data.description || '',
+            media_type: data.video ? 'video' : 'photo',
+            file_url: data.video || data.image || '',
+            thumbnail_url: data.image || videoPoster,
+            order: Number(data.order) || 1,
+            is_active: true
+        };
+    },
+
     // Fetch event media / reels for a specific event slug
     async getEventMedia(slug) {
         if (db && isFirebaseConfigured()) {
@@ -103,16 +120,7 @@ window.CreationsFirebase = {
                 snapshot.forEach(doc => {
                     const data = doc.data();
                     if (data && data.active !== false) {
-                        media.push({
-                            id: doc.id,
-                            title: data.title || '',
-                            description: data.description || '',
-                            media_type: data.video ? 'video' : 'photo',
-                            file_url: data.video || data.image || '',
-                            thumbnail_url: data.image || '',
-                            order: Number(data.order) || 1,
-                            is_active: true
-                        });
+                        media.push(this._mapEventMedia(doc.id, data));
                     }
                 });
                 media.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
@@ -139,16 +147,7 @@ window.CreationsFirebase = {
                 snapshot.forEach(doc => {
                     const data = doc.data();
                     if (data && data.active !== false && grouped[data.category]) {
-                        grouped[data.category].push({
-                            id: doc.id,
-                            title: data.title || '',
-                            description: data.description || '',
-                            media_type: data.video ? 'video' : 'photo',
-                            file_url: data.video || data.image || '',
-                            thumbnail_url: data.image || '',
-                            order: Number(data.order) || 1,
-                            is_active: true
-                        });
+                        grouped[data.category].push(this._mapEventMedia(doc.id, data));
                     }
                 });
 
