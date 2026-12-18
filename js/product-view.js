@@ -249,7 +249,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const primaryMediaHtml = (!hasImage && hasVideo) ? `
                     <div class="media-display-viewport" style="border-radius: 14px; overflow: hidden; min-height: 360px; max-height: 600px; background: #FFF8FA; display: flex; align-items: center; justify-content: center; position: relative; padding: 12px; border: 1px solid rgba(227, 153, 182, 0.2);">
-                        <video src="${product.video}" ${videoPosterUrl ? `poster="${videoPosterUrl}"` : ''} controls autoplay muted loop playsinline style="max-width: 100%; max-height: 560px; width: auto; height: auto; border-radius: 10px; object-fit: contain; display: block;"></video>
+                        <video id="product-primary-video" src="${product.video}" ${videoPosterUrl ? `poster="${videoPosterUrl}"` : ''} controls autoplay muted loop playsinline style="max-width: 100%; max-height: 560px; width: auto; height: auto; border-radius: 10px; object-fit: contain; display: block;"></video>
+                        <button type="button" id="product-video-unmute-btn" style="position: absolute; top: 18px; right: 18px; background: rgba(44, 37, 35, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 7px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer; z-index: 5;">🔇 Tap for Sound</button>
                     </div>
         ` : `
                     <div class="media-display-viewport" id="product-img-viewport" style="border-radius: 14px; overflow: hidden; min-height: 420px; max-height: 600px; background: #FFF8FA; display: flex; align-items: center; justify-content: center; position: relative; cursor: zoom-in; padding: 12px; border: 1px solid rgba(227, 153, 182, 0.2);">
@@ -321,6 +322,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             </div>
         `;
+
+        // Wire up Video Unmute Button (for video-only products)
+        const primaryVid = document.getElementById('product-primary-video');
+        const unmuteBtn = document.getElementById('product-video-unmute-btn');
+        if (primaryVid && unmuteBtn) {
+            const syncProdVidBtn = () => {
+                unmuteBtn.textContent = primaryVid.muted ? '🔇 Tap for Sound' : '🔊 Sound On';
+            };
+            unmuteBtn.addEventListener('click', () => {
+                primaryVid.muted = !primaryVid.muted;
+                if (!primaryVid.muted) {
+                    primaryVid.play().catch(() => {});
+                }
+                syncProdVidBtn();
+            });
+            primaryVid.addEventListener('volumechange', syncProdVidBtn);
+        }
 
         // Wire up Fullscreen Lightbox Zoom
         const imgViewport = document.getElementById('product-img-viewport');

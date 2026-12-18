@@ -414,8 +414,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                 slide.addEventListener('click', (e) => {
                     if (e.target.closest('.slide-bottom-overlay') || e.target.closest('a') || e.target.closest('button')) return;
                     if (vid.paused) {
-                        vid.play();
+                        if (isMuted) syncMuteState(false);
+                        vid.muted = isMuted;
+                        vid.play().catch((err) => {
+                            if (err && err.name === 'NotAllowedError') {
+                                syncMuteState(true);
+                                vid.play().catch(() => {});
+                            }
+                        });
                         showIndicator(indicator, '▶');
+                    } else if (isMuted) {
+                        syncMuteState(false);
+                        showIndicator(indicator, '🔊');
                     } else {
                         vid.pause();
                         showIndicator(indicator, '⏸');
@@ -451,6 +461,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const slides = slider.querySelectorAll('.reel-vertical-slide');
         observer = new IntersectionObserver((entries) => {
+            if (!overlay.classList.contains('active')) return;
             entries.forEach(entry => {
                 const slide = entry.target;
                 const idx = parseInt(slide.getAttribute('data-index'), 10);
@@ -470,10 +481,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                     if (vid) {
                         vid.muted = isMuted;
-                        vid.play().catch(() => {
-                            syncMuteState(true);
-                            vid.play().catch(() => {});
-                        });
+                        if (vid.paused) {
+                            vid.play().catch((err) => {
+                                if (err && err.name === 'NotAllowedError') {
+                                    syncMuteState(true);
+                                    vid.play().catch(() => {});
+                                }
+                            });
+                        }
                     }
 
                     // Preload next & previous videos
@@ -526,9 +541,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const targetVid = targetSlide.querySelector('video');
             if (targetVid) {
                 targetVid.muted = isMuted;
-                targetVid.play().catch(() => {
-                    syncMuteState(true);
-                    targetVid.play().catch(() => {});
+                targetVid.play().catch((err) => {
+                    if (err && err.name === 'NotAllowedError') {
+                        syncMuteState(true);
+                        targetVid.play().catch(() => {});
+                    }
                 });
             }
         }

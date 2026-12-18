@@ -61,10 +61,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             video.controls = true;
             video.autoplay = true;
             video.playsinline = true;
+            video.muted = false;
             video.style.maxWidth = '100%';
             video.style.maxHeight = '85vh';
             video.style.borderRadius = '12px';
             lightboxContent.appendChild(video);
+            video.play().catch((err) => {
+                if (err && err.name === 'NotAllowedError') {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                }
+            });
         } else {
             const img = document.createElement('img');
             img.src = item.src;

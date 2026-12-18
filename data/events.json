@@ -25,11 +25,21 @@
       "name": "Wedding Home Decor",
       "slug": "wedding-home-decor",
       "description": "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand fairy light tunnels.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597420/royal-wedding-home-decor-floral-walkway-karachi.jpg",
-      "video": "",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.mp4",
       "order": 2,
       "is_active": true,
       "media": [
+        {
+          "id": "4T5OesBLV3dOcFIoOb2F",
+          "title": "Fresh White Floral Wedding Home Decor Backdrop Karachi",
+          "description": "Elegant wedding home decor in Karachi featuring sheer white curtain backdrop, lush white flowers, and trailing green foliage styled for Nikah and Baat Pakki.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "event-wedding-home-decor-1",
           "title": "Royal Wedding Home Decor & Floral Walkway Karachi",
@@ -46,11 +56,21 @@
       "name": "Birthday Event",
       "slug": "birthday-event",
       "description": "Intimate canopy teepee tents, enchanted fairy lights, marquee letters, and customized theme birthday decor.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797600573/surprise-full-room-birthday-balloon-decor-in-karachi-reel.jpg",
-      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797600573/surprise-full-room-birthday-balloon-decor-in-karachi-reel.mp4",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.mp4",
       "order": 3,
       "is_active": true,
       "media": [
+        {
+          "id": "QfhABB5wu1AkgCj4JyQP",
+          "title": "Outdoor Purple Balloon Birthday Table Decor in Karachi",
+          "description": "Outdoor rooftop birthday dinner setup featuring lavender, pink, and white balloon centerpieces, long dining table styling, and grand balloon arch backdrop in Karachi.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "VaeMukF3oEK6D51gTpWW",
           "title": "Surprise Full Room Birthday Balloon Decor in Karachi",
@@ -121,11 +141,21 @@
       "name": "Wedding Home Decor",
       "slug": "wedding-home-decor",
       "description": "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand fairy light tunnels.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597420/royal-wedding-home-decor-floral-walkway-karachi.jpg",
-      "video": "",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.mp4",
       "order": 2,
       "is_active": true,
       "media": [
+        {
+          "id": "4T5OesBLV3dOcFIoOb2F",
+          "title": "Fresh White Floral Wedding Home Decor Backdrop Karachi",
+          "description": "Elegant wedding home decor in Karachi featuring sheer white curtain backdrop, lush white flowers, and trailing green foliage styled for Nikah and Baat Pakki.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797602245/fresh-white-floral-wedding-home-decor-backdrop-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "event-wedding-home-decor-1",
           "title": "Royal Wedding Home Decor & Floral Walkway Karachi",
@@ -142,11 +172,21 @@
       "name": "Birthday Event",
       "slug": "birthday-event",
       "description": "Intimate canopy teepee tents, enchanted fairy lights, marquee letters, and customized theme birthday decor.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797600573/surprise-full-room-birthday-balloon-decor-in-karachi-reel.jpg",
-      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797600573/surprise-full-room-birthday-balloon-decor-in-karachi-reel.mp4",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.mp4",
       "order": 3,
       "is_active": true,
       "media": [
+        {
+          "id": "QfhABB5wu1AkgCj4JyQP",
+          "title": "Outdoor Purple Balloon Birthday Table Decor in Karachi",
+          "description": "Outdoor rooftop birthday dinner setup featuring lavender, pink, and white balloon centerpieces, long dining table styling, and grand balloon arch backdrop in Karachi.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797603362/outdoor-purple-balloon-birthday-table-decor-in-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "VaeMukF3oEK6D51gTpWW",
           "title": "Surprise Full Room Birthday Balloon Decor in Karachi",
