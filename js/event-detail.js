@@ -16,9 +16,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let currentCategory = null;
     let mediaItems = [];
-    let isMuted = true;
+    let isMuted = false;
     let activeSlideIndex = 0;
     let observer = null;
+
+    function syncMuteState(muted) {
+        isMuted = muted;
+        if (soundIconMuted && soundIconUnmuted) {
+            soundIconMuted.style.display = isMuted ? 'inline' : 'none';
+            soundIconUnmuted.style.display = isMuted ? 'none' : 'inline';
+        }
+        if (slider) {
+            slider.querySelectorAll('video').forEach(v => {
+                v.muted = isMuted;
+            });
+        }
+    }
 
     /**
      * Determine category slug from URL
@@ -332,7 +345,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (mediaParam) {
             const foundIdx = mediaItems.findIndex(m => String(m.id) === mediaParam || String(m.title) === mediaParam);
             if (foundIdx !== -1) {
-                openViewer(foundIdx);
+                openViewer(foundIdx, false);
             }
         }
     }
@@ -458,7 +471,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (vid) {
                         vid.muted = isMuted;
                         vid.play().catch(() => {
-                            vid.muted = true;
+                            syncMuteState(true);
                             vid.play().catch(() => {});
                         });
                     }
@@ -495,19 +508,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     /**
      * Open Fullscreen Viewer at index
      */
-    function openViewer(index) {
+    function openViewer(index, fromUserClick = true) {
         if (!mediaItems || mediaItems.length === 0) return;
         activeSlideIndex = Math.max(0, Math.min(index, mediaItems.length - 1));
+
+        syncMuteState(!fromUserClick);
 
         overlay.style.display = 'block';
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
-        // Scroll slider to active slide
+        // Scroll slider to active slide & play directly inside user gesture so audio works
         const targetSlide = slider.querySelector(`.reel-vertical-slide[data-index="${activeSlideIndex}"]`);
         if (targetSlide) {
             targetSlide.scrollIntoView({ behavior: 'instant' });
+            const targetVid = targetSlide.querySelector('video');
+            if (targetVid) {
+                targetVid.muted = isMuted;
+                targetVid.play().catch(() => {
+                    syncMuteState(true);
+                    targetVid.play().catch(() => {});
+                });
+            }
         }
 
         // Add history state for back button navigation
@@ -553,20 +576,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Sound Toggle
     if (soundToggleBtn) {
         soundToggleBtn.addEventListener('click', () => {
-            isMuted = !isMuted;
-            if (isMuted) {
-                soundIconMuted.style.display = 'inline';
-                soundIconUnmuted.style.display = 'none';
-            } else {
-                soundIconMuted.style.display = 'none';
-                soundIconUnmuted.style.display = 'inline';
-            }
-
-            // Apply to all videos
-            const allVids = slider.querySelectorAll('video');
-            allVids.forEach(v => {
-                v.muted = isMuted;
-            });
+            syncMuteState(!isMuted);
         });
     }
 

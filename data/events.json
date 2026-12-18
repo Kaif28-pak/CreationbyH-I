@@ -77,11 +77,21 @@
       "name": "Aqeeqah Decor",
       "slug": "aqeeqah-decor",
       "description": "Royal Lion King jungle themes, personalized baby name marquees, balloon garlands, and bespoke Aqeeqah styling in Karachi.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597427/royal-lion-king-jungle-theme-aqeeqah-decor-karachi.jpg",
-      "video": "",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.mp4",
       "order": 4,
       "is_active": true,
       "media": [
+        {
+          "id": "VaeMukF3oEK6D51gTpWW",
+          "title": "Pink Teddy Bear Aqeeqah & Baby Welcome Decor Karachi",
+          "description": "Outdoor pastel pink balloon arch backdrop with giant teddy bear, custom welcome board, satin bows, and teddy cake plinth styled for Karachi celebrations.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "event-aqeeqah-decor-1",
           "title": "Royal Lion King Jungle Theme Aqeeqah Decor Karachi",
@@ -173,11 +183,21 @@
       "name": "Aqeeqah Decor",
       "slug": "aqeeqah-decor",
       "description": "Royal Lion King jungle themes, personalized baby name marquees, balloon garlands, and bespoke Aqeeqah styling in Karachi.",
-      "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597427/royal-lion-king-jungle-theme-aqeeqah-decor-karachi.jpg",
-      "video": "",
+      "cover_image": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.jpg",
+      "video": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.mp4",
       "order": 4,
       "is_active": true,
       "media": [
+        {
+          "id": "VaeMukF3oEK6D51gTpWW",
+          "title": "Pink Teddy Bear Aqeeqah & Baby Welcome Decor Karachi",
+          "description": "Outdoor pastel pink balloon arch backdrop with giant teddy bear, custom welcome board, satin bows, and teddy cake plinth styled for Karachi celebrations.",
+          "media_type": "video",
+          "file_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.mp4",
+          "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/video/upload/v1797598745/pink-teddy-bear-aqeeqah-baby-welcome-decor-karachi-reel.jpg",
+          "order": 1,
+          "is_active": true
+        },
         {
           "id": "event-aqeeqah-decor-1",
           "title": "Royal Lion King Jungle Theme Aqeeqah Decor Karachi",
