@@ -365,7 +365,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             row.className = 'product-row';
 
             const fallbackImg = '/assets/images/category-flower-bouquet.jpg';
-            const imgSrc = p.image || fallbackImg;
+            const videoThumb = (p.video && typeof p.video === 'string' && p.video.includes('res.cloudinary.com'))
+                ? p.video.replace(/\.(mp4|mov|webm|mkv)(\?.*)?$/i, '.jpg')
+                : '';
+            const imgSrc = p.image || videoThumb || fallbackImg;
             const priceText = p.price ? `Rs. ${Number(p.price).toLocaleString()}` : 'Price on Inquiry';
             const featuredTag = p.featured ? '<span style="color: #c48b9f; font-weight: 600;">★ Best Seller</span>' : '';
             const statusTag = p.active === false ? '<span style="color: var(--danger);">[Inactive]</span>' : '<span style="color: var(--success);">[Active]</span>';

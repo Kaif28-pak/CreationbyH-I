@@ -67,8 +67,9 @@ window.CreationsFirebase = {
         return null; // Fallback only when Firebase is unconfigured
     },
 
-    // Fetch featured products for homepage
+    // Fetch featured products for homepage (Gift Collections only)
     async getFeaturedProducts() {
+        const EVENT_SLUGS = ['bridal-shower', 'wedding-home-decor', 'birthday-event', 'aqeeqah-decor'];
         if (db && isFirebaseConfigured()) {
             try {
                 const snapshot = await db.collection('products')
@@ -78,7 +79,7 @@ window.CreationsFirebase = {
                 const featured = [];
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    if (data && data.active !== false) {
+                    if (data && data.active !== false && !EVENT_SLUGS.includes(data.category)) {
                         featured.push({ id: doc.id, ...data });
                     }
                 });
