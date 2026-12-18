@@ -170,6 +170,38 @@ document.addEventListener('DOMContentLoaded', async () => {
             .slice(0, 80);
     }
 
+    // Auto SEO Cloudinary public_id converter via Cloudinary REST API
+    async function ensureSeoCloudinaryUrl(rawUrl, title, resourceType = 'image') {
+        if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+        const slug = slugifyTitle(title);
+        if (!slug || !rawUrl.includes('res.cloudinary.com')) return rawUrl;
+
+        const currentFilename = rawUrl.split('/').pop().replace(/\.[^/.]+$/, '');
+        if (currentFilename === slug) return rawUrl;
+
+        try {
+            const res = await fetch(`https://api.cloudinary.com/v1_1/djjvgubrk/${resourceType}/upload`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    file: rawUrl,
+                    upload_preset: 'ml_default',
+                    public_id: slug
+                })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.secure_url) {
+                    console.log(`[Cloudinary SEO] Successfully converted "${currentFilename}" -> "${slug}"`);
+                    return data.secure_url;
+                }
+            }
+        } catch (err) {
+            console.warn('[Cloudinary SEO] Conversion failed, retaining original URL:', err);
+        }
+        return rawUrl;
+    }
+
     if (uploadImageBtn) {
         uploadImageBtn.addEventListener('click', () => {
             if (!window.cloudinary) {
@@ -198,14 +230,26 @@ document.addEventListener('DOMContentLoaded', async () => {
                 widgetOptions.publicId = seoSlug;
             }
 
-            window.cloudinary.openUploadWidget(widgetOptions, (error, result) => {
+            window.cloudinary.openUploadWidget(widgetOptions, async (error, result) => {
                 if (!error && result && result.event === 'success') {
-                    prodImage.value = result.info.secure_url;
+                    let finalUrl = result.info.secure_url;
+                    uploadImageBtn.disabled = true;
+                    uploadImageBtn.textContent = 'Optimizing SEO filename...';
+                    try {
+                        finalUrl = await ensureSeoCloudinaryUrl(finalUrl, currentTitle, 'image');
+                    } catch (e) {
+                        console.warn(e);
+                    } finally {
+                        uploadImageBtn.disabled = false;
+                        uploadImageBtn.textContent = '📸 Upload Product Photo';
+                    }
+
+                    prodImage.value = finalUrl;
                     if (imagePreview && imagePreviewThumb) {
-                        imagePreviewThumb.src = result.info.secure_url;
+                        imagePreviewThumb.src = finalUrl;
                         imagePreview.style.display = 'block';
                     }
-                    alert(`✔ Photo uploaded with SEO filename:\n${result.info.secure_url.split('/').pop()}`);
+                    alert(`✔ Photo uploaded with SEO filename:\n${finalUrl.split('/').pop()}`);
                 }
             });
         });
@@ -239,10 +283,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                 widgetOptions.publicId = seoSlug;
             }
 
-            window.cloudinary.openUploadWidget(widgetOptions, (error, result) => {
+            window.cloudinary.openUploadWidget(widgetOptions, async (error, result) => {
                 if (!error && result && result.event === 'success') {
-                    prodVideo.value = result.info.secure_url;
-                    alert(`✔ Video reel uploaded with SEO filename:\n${result.info.secure_url.split('/').pop()}`);
+                    let finalUrl = result.info.secure_url;
+                    uploadVideoBtn.disabled = true;
+                    uploadVideoBtn.textContent = 'Optimizing SEO filename...';
+                    try {
+                        finalUrl = await ensureSeoCloudinaryUrl(finalUrl, `${currentTitle}-reel`, 'video');
+                    } catch (e) {
+                        console.warn(e);
+                    } finally {
+                        uploadVideoBtn.disabled = false;
+                        uploadVideoBtn.textContent = '🎥 Upload Instagram Reel Video';
+                    }
+
+                    prodVideo.value = finalUrl;
+                    alert(`✔ Video reel uploaded with SEO filename:\n${finalUrl.split('/').pop()}`);
                 }
             });
         });
@@ -442,9 +498,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
 
         saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving...';
+        saveBtn.textContent = 'Optimizing SEO URLs...';
 
         try {
+            // Auto-guarantee SEO-friendly Cloudinary URLs matching product title
+            if (productData.image && productData.title) {
+                productData.image = await ensureSeoCloudinaryUrl(productData.image, productData.title, 'image');
+                prodImage.value = productData.image;
+            }
+            if (productData.video && productData.title) {
+                productData.video = await ensureSeoCloudinaryUrl(productData.video, `${productData.title}-reel`, 'video');
+                prodVideo.value = productData.video;
+            }
+
+            saveBtn.textContent = 'Saving to Firestore...';
+
             if (docId && !docId.startsWith('local_')) {
                 await db.collection('products').doc(docId).set(productData, { merge: true });
                 alert(`Product "${productData.title}" updated successfully in Firestore!`);
@@ -581,10 +649,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 widgetOptions.publicId = seoSlug;
             }
 
-            window.cloudinary.openUploadWidget(widgetOptions, (error, result) => {
+            window.cloudinary.openUploadWidget(widgetOptions, async (error, result) => {
                 if (!error && result && result.event === 'success') {
-                    dealImage.value = result.info.secure_url;
-                    alert(`✔ Deal photo uploaded with SEO filename:\n${result.info.secure_url.split('/').pop()}`);
+                    let finalUrl = result.info.secure_url;
+                    uploadDealImageBtn.disabled = true;
+                    uploadDealImageBtn.textContent = 'Optimizing SEO filename...';
+                    try {
+                        finalUrl = await ensureSeoCloudinaryUrl(finalUrl, `deal-${currentTitle}`, 'image');
+                    } catch (e) {
+                        console.warn(e);
+                    } finally {
+                        uploadDealImageBtn.disabled = false;
+                        uploadDealImageBtn.textContent = '📸 Upload Deal Photo';
+                    }
+                    dealImage.value = finalUrl;
+                    alert(`✔ Deal photo uploaded with SEO filename:\n${finalUrl.split('/').pop()}`);
                 }
             });
         });
@@ -729,7 +808,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             saveDealBtn.disabled = true;
-            saveDealBtn.textContent = 'Saving Deal...';
+            saveDealBtn.textContent = 'Optimizing Deal SEO URL...';
 
             try {
                 const db = window.CreationsFirebase.getDb();
@@ -758,6 +837,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                     active: dealActive.checked,
                     updatedAt: new Date().toISOString()
                 };
+
+                // Auto-guarantee SEO-friendly Cloudinary URL for deal image
+                if (dealData.image && dealData.title) {
+                    dealData.image = await ensureSeoCloudinaryUrl(dealData.image, `deal-${dealData.title}`, 'image');
+                    dealImage.value = dealData.image;
+                }
+
+                saveDealBtn.textContent = 'Saving Deal to Firestore...';
 
                 if (docId && !docId.startsWith('local_')) {
                     await db.collection('deals').doc(docId).set(dealData, { merge: true });

@@ -92,7 +92,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const list = data.categories || data.events || [];
                             const match = list.find(c => c.slug === slug);
                             if (match) {
-                                catMeta = { ...match, media: fbMedia };
+                                const firstImgItem = fbMedia.find(m => m.thumbnail_url) || fbMedia.find(m => m.media_type === 'photo' && m.file_url);
+                                catMeta = {
+                                    ...match,
+                                    cover_image: firstImgItem ? (firstImgItem.thumbnail_url || firstImgItem.file_url) : match.cover_image,
+                                    media: fbMedia
+                                };
                             }
                         }
                     } catch (e) {}

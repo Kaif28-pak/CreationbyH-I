@@ -329,6 +329,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     async function fetchEventPlannerData() {
+        let categories = [];
+
         try {
             const res = await fetch(`data/events.json?t=${Date.now()}`, {
                 cache: 'no-store',
@@ -338,48 +340,76 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const data = await res.json();
                 const list = data.categories || data.events;
                 if (Array.isArray(list) && list.length > 0) {
-                    return list.filter(item => item && item.is_active !== false);
+                    categories = list.filter(item => item && item.is_active !== false);
                 }
             }
         } catch (e) {
-            console.info('[EventPlanner] Local events.json fetch fallback to individual files...');
+            console.info('[EventPlanner] Local events.json fetch fallback to defaults...');
         }
 
-        const fallbackCategories = [
-            {
-                name: "Bridal & Baby Shower",
-                slug: "bridal-shower",
-                description: "Bespoke pastel florals, custom baby shower & bridal backdrops, balloon arches, and gold plinths in Karachi.",
-                cover_image: "assets/images/event-baby-shower.jpg?v=1",
-                video: "",
-                order: 1
-            },
-            {
-                name: "Wedding Home Decor",
-                slug: "wedding-home-decor",
-                description: "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand fairy light tunnels.",
-                cover_image: "assets/images/event-wedding-home-decor.jpg",
-                video: "",
-                order: 2
-            },
-            {
-                name: "Birthday Event",
-                slug: "birthday-event",
-                description: "Intimate canopy teepee tents, enchanted fairy lights, marquee letters, and customized theme birthday decor.",
-                cover_image: "assets/images/event-birthday-decor.jpg?v=1",
-                video: "assets/videos/event-celebration-reel.mp4",
-                order: 3
-            },
-            {
-                name: "Aqeeqah Decor",
-                slug: "aqeeqah-decor",
-                description: "Royal Lion King jungle themes, personalized baby name marquees, balloon garlands, and bespoke Aqeeqah styling in Karachi.",
-                cover_image: "assets/images/event-aqeeqah-decor.jpg?v=1",
-                video: "",
-                order: 4
+        if (categories.length === 0) {
+            categories = [
+                {
+                    name: "Bridal & Baby Shower",
+                    slug: "bridal-shower",
+                    description: "Bespoke pastel florals, custom baby shower & bridal backdrops, balloon arches, and gold plinths in Karachi.",
+                    cover_image: "assets/images/event-baby-shower.jpg?v=1",
+                    video: "",
+                    order: 1
+                },
+                {
+                    name: "Wedding Home Decor",
+                    slug: "wedding-home-decor",
+                    description: "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand fairy light tunnels.",
+                    cover_image: "assets/images/event-wedding-home-decor.jpg",
+                    video: "",
+                    order: 2
+                },
+                {
+                    name: "Birthday Event",
+                    slug: "birthday-event",
+                    description: "Intimate canopy teepee tents, enchanted fairy lights, marquee letters, and customized theme birthday decor.",
+                    cover_image: "assets/images/event-birthday-decor.jpg?v=1",
+                    video: "assets/videos/event-celebration-reel.mp4",
+                    order: 3
+                },
+                {
+                    name: "Aqeeqah Decor",
+                    slug: "aqeeqah-decor",
+                    description: "Royal Lion King jungle themes, personalized baby name marquees, balloon garlands, and bespoke Aqeeqah styling in Karachi.",
+                    cover_image: "assets/images/event-aqeeqah-decor.jpg?v=1",
+                    video: "",
+                    order: 4
+                }
+            ];
+        }
+
+        // Overlay live Cloud Firestore event media so Admin uploads appear instantly on Homepage
+        if (window.CreationsFirebase && window.CreationsFirebase.isConfigured() && window.CreationsFirebase.getAllEventCategoriesMedia) {
+            try {
+                const fbGrouped = await window.CreationsFirebase.getAllEventCategoriesMedia();
+                if (fbGrouped) {
+                    categories = categories.map(cat => {
+                        const liveMedia = fbGrouped[cat.slug];
+                        if (Array.isArray(liveMedia)) {
+                            const firstImgItem = liveMedia.find(m => m.thumbnail_url) || liveMedia.find(m => m.media_type === 'photo' && m.file_url);
+                            const firstVidItem = liveMedia.find(m => m.media_type === 'video' && m.file_url);
+                            return {
+                                ...cat,
+                                media: liveMedia,
+                                cover_image: firstImgItem ? (firstImgItem.thumbnail_url || firstImgItem.file_url) : cat.cover_image,
+                                video: firstVidItem ? firstVidItem.file_url : ''
+                            };
+                        }
+                        return cat;
+                    });
+                }
+            } catch (err) {
+                console.warn('[EventPlanner] Firestore overlay fallback:', err);
             }
-        ];
-        return fallbackCategories;
+        }
+
+        return categories;
     }
 
     function renderEventFilters(categories) {

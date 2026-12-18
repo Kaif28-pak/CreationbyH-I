@@ -7,49 +7,76 @@ document.addEventListener('DOMContentLoaded', async () => {
     let activeFilter = 'all';
 
     /**
-     * Fetch event categories with multi-tier fallback
+     * Fetch event categories with live Cloud Firestore sync + static JSON fallback
      */
     async function fetchCategories() {
-        // 1. Try public API endpoint
-        try {
-            const apiRes = await fetch(`/api/event-categories?t=${Date.now()}`);
-            if (apiRes.ok) {
-                const data = await apiRes.json();
-                if (data && Array.isArray(data.categories) && data.categories.length > 0) {
-                    return data.categories;
-                }
-            }
-        } catch (e) {
-            console.info('[EventsHub] API fetch fallback to static file...');
-        }
+        let baseCategories = [];
 
-        // 2. Try compiled data/events.json
+        // 1. Load category metadata & fallback JSON (static data/events.json first, then API/GitHub)
         try {
-            const staticRes = await fetch(`/data/events.json?t=${Date.now()}`);
+            const staticRes = await fetch(`/data/events.json?t=${Date.now()}`, { cache: 'no-store' });
             if (staticRes.ok) {
                 const data = await staticRes.json();
                 const list = data.categories || data.events;
                 if (Array.isArray(list) && list.length > 0) {
-                    return list;
+                    baseCategories = list;
                 }
             }
         } catch (e) {
-            console.info('[EventsHub] Static fetch fallback to GitHub raw...');
+            console.info('[EventsHub] Static fetch fallback...');
         }
 
-        // 3. Try GitHub Raw fallback for live zero-build-delay CMS updates
-        try {
-            const ghRes = await fetch(`https://raw.githubusercontent.com/Kaif28-pak/CreationbyH-I/main/data/events.json?t=${Date.now()}`);
-            if (ghRes.ok) {
-                const data = await ghRes.json();
-                const list = data.categories || data.events;
-                if (Array.isArray(list) && list.length > 0) {
-                    return list;
+        if (baseCategories.length === 0) {
+            try {
+                const apiRes = await fetch(`/api/event-categories?t=${Date.now()}`);
+                if (apiRes.ok) {
+                    const data = await apiRes.json();
+                    if (data && Array.isArray(data.categories) && data.categories.length > 0) {
+                        baseCategories = data.categories;
+                    }
                 }
-            }
-        } catch (e) {}
+            } catch (e) {}
+        }
 
-        return [];
+        if (baseCategories.length === 0) {
+            try {
+                const ghRes = await fetch(`https://raw.githubusercontent.com/Kaif28-pak/CreationbyH-I/main/data/events.json?t=${Date.now()}`);
+                if (ghRes.ok) {
+                    const data = await ghRes.json();
+                    const list = data.categories || data.events;
+                    if (Array.isArray(list) && list.length > 0) {
+                        baseCategories = list;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // 2. Overlay live Cloud Firestore items (sole source of truth when configured)
+        if (baseCategories.length > 0 && window.CreationsFirebase && window.CreationsFirebase.isConfigured() && window.CreationsFirebase.getAllEventCategoriesMedia) {
+            try {
+                const fbGrouped = await window.CreationsFirebase.getAllEventCategoriesMedia();
+                if (fbGrouped) {
+                    baseCategories = baseCategories.map(cat => {
+                        const liveMedia = fbGrouped[cat.slug];
+                        if (Array.isArray(liveMedia)) {
+                            const firstImgItem = liveMedia.find(m => m.thumbnail_url) || liveMedia.find(m => m.media_type === 'photo' && m.file_url);
+                            const firstVidItem = liveMedia.find(m => m.media_type === 'video' && m.file_url);
+                            return {
+                                ...cat,
+                                media: liveMedia,
+                                cover_image: firstImgItem ? (firstImgItem.thumbnail_url || firstImgItem.file_url) : cat.cover_image,
+                                video: firstVidItem ? firstVidItem.file_url : ''
+                            };
+                        }
+                        return cat;
+                    });
+                }
+            } catch (e) {
+                console.warn('[EventsHub] Firestore overlay error, using JSON fallback:', e);
+            }
+        }
+
+        return baseCategories;
     }
 
     /**

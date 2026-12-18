@@ -2,18 +2,18 @@
   "name": "Wedding Home Decor",
   "slug": "wedding-home-decor",
   "description": "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand fairy light tunnels.",
-  "cover_image": "assets/images/event-wedding-home-decor.jpg",
+  "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597420/royal-wedding-home-decor-floral-walkway-karachi.jpg",
   "video": "",
   "order": 2,
   "is_active": true,
   "media": [
     {
-      "id": "wedding-photo-1",
-      "title": "Royal Wedding Home Decor & Floral Walkway",
-      "description": "Opulent floral stages, candlelit Nikah walkways, and luxury ambient illumination in Karachi.",
+      "id": "event-wedding-home-decor-1",
+      "title": "Royal Wedding Home Decor & Floral Walkway Karachi",
+      "description": "Opulent floral stages, candlelit Nikah walkways, royal sofa seating arrangements, and grand warm fairy light tunnels crafted for wedding home decor in Karachi.",
       "media_type": "photo",
-      "file_url": "assets/images/event-wedding-home-decor.jpg",
-      "thumbnail_url": "assets/images/event-wedding-home-decor.jpg",
+      "file_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597420/royal-wedding-home-decor-floral-walkway-karachi.jpg",
+      "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597420/royal-wedding-home-decor-floral-walkway-karachi.jpg",
       "order": 1,
       "is_active": true
     }

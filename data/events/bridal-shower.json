@@ -2,18 +2,18 @@
   "name": "Bridal & Baby Shower",
   "slug": "bridal-shower",
   "description": "Bespoke pastel florals, custom baby shower & bridal backdrops, balloon arches, and gold plinths in Karachi.",
-  "cover_image": "assets/images/event-baby-shower.jpg?v=1",
+  "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597415/bridal-baby-shower-pastel-balloon-backdrop-karachi.jpg",
   "video": "",
   "order": 1,
   "is_active": true,
   "media": [
     {
-      "id": "shower-photo-1",
-      "title": "Welcome to Kiran's Baby Shower",
-      "description": "Grass backdrop with pastel balloon garland, custom easel welcome board, and gold cylinder cake plinths.",
+      "id": "event-bridal-shower-1",
+      "title": "Bridal & Baby Shower Pastel Balloon Backdrop Karachi",
+      "description": "Bespoke pastel balloon garland, grass backdrop, custom easel welcome board, and gold cylinder cake plinths styled for bridal and baby showers in Karachi.",
       "media_type": "photo",
-      "file_url": "assets/images/event-baby-shower.jpg",
-      "thumbnail_url": "assets/images/event-baby-shower.jpg",
+      "file_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597415/bridal-baby-shower-pastel-balloon-backdrop-karachi.jpg",
+      "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597415/bridal-baby-shower-pastel-balloon-backdrop-karachi.jpg",
       "order": 1,
       "is_active": true
     }

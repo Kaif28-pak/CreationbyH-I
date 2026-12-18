@@ -2,18 +2,18 @@
   "name": "Aqeeqah Decor",
   "slug": "aqeeqah-decor",
   "description": "Royal Lion King jungle themes, personalized baby name marquees, balloon garlands, and bespoke Aqeeqah styling in Karachi.",
-  "cover_image": "assets/images/event-aqeeqah-decor.jpg?v=1",
+  "cover_image": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597427/royal-lion-king-jungle-theme-aqeeqah-decor-karachi.jpg",
   "video": "",
   "order": 4,
   "is_active": true,
   "media": [
     {
-      "id": "aqeeqah-photo-1",
-      "title": "Musa Aqeeqah Ceremony Jungle Theme",
-      "description": "Simba and Lion King character cutouts, illuminated letters 'MUSA', lush greenery, and balloon arch decor in Karachi.",
+      "id": "event-aqeeqah-decor-1",
+      "title": "Royal Lion King Jungle Theme Aqeeqah Decor Karachi",
+      "description": "Custom Lion King jungle theme Aqeeqah backdrop with Simba cutouts, illuminated baby name marquee letters, lush greenery, and pastel balloon garlands in Karachi.",
       "media_type": "photo",
-      "file_url": "assets/images/event-aqeeqah-decor.jpg",
-      "thumbnail_url": "assets/images/event-aqeeqah-decor.jpg",
+      "file_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597427/royal-lion-king-jungle-theme-aqeeqah-decor-karachi.jpg",
+      "thumbnail_url": "https://res.cloudinary.com/djjvgubrk/image/upload/v1797597427/royal-lion-king-jungle-theme-aqeeqah-decor-karachi.jpg",
       "order": 1,
       "is_active": true
     }
